@@ -1,6 +1,6 @@
 # TASTET — Tool for Atomistic Structure selection Through Efficient Triage
 
-[![Documentation Status](https://readthedocs.org/projects/tastet/badge/?version=latest)](https://tastet.readthedocs.io/en/latest/)
+[![Documentation Status](https://app.readthedocs.org/projects/tastet/badge/?version=latest)](https://tastet.readthedocs.io/en/latest/)
 
 TASTET is a Python toolkit for selecting representative structures from
 molecular and materials datasets. At its core it does three things:
