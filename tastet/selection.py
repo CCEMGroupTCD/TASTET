@@ -56,7 +56,9 @@ def _select_kmedoids(K_sub: np.ndarray, k: int, seed: int) -> np.ndarray:
     :returns: Indices of the selected medoids, relative to ``K_sub``.
     """
     D = kernel_to_distance(K_sub)
-    result = _kmedoids.fasterpam(D, k, random_state=seed)
+    # int(): the kmedoids package reads any other type, such as numpy.int64,
+    # as an array of initial medoids.
+    result = _kmedoids.fasterpam(D, int(k), random_state=seed)
     return np.array(result.medoids)
 
 
