@@ -38,7 +38,7 @@ From a clone you can also add the optional extras:
 
    pip install -e ".[examples]"   # run the bundled examples (adds RDKit)
    pip install -e ".[docs]"       # build this documentation (adds Sphinx)
-   pip install -e ".[dev]"        # linting (adds ruff)
+   pip install -e ".[dev]"        # linting and tests (adds ruff and pytest)
 
 Verify the installation
 -----------------------
@@ -53,6 +53,12 @@ This should print the installed version number. If this command displays any
 errors, please open an issue on our
 `issue tracker <https://github.com/CCEMGroupTCD/TASTET/issues>`_ so we can help
 and fix it.
+
+From a clone with the ``dev`` extra, the tests run with:
+
+.. code-block:: text
+
+   python -m pytest tests
 
 Quick Example
 -------------
@@ -86,6 +92,11 @@ would carry energies (for the optional ``energy_max`` filter) and any other
 metadata.  The :doc:`use-cases/index` pipelines wrap this call with the
 database bookkeeping (recording the selected ``configuration_id``\ s, exporting
 structures, and plotting).
+
+Tutorials
+---------
+
+See :doc:`tutorials/index` for short examples of each tool on a toy ensemble.
 
 Use Cases
 ---------

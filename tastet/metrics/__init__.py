@@ -7,6 +7,8 @@ Every scorer follows the same contract::
 where *K* is a precomputed (optionally normalized) kernel matrix and
 *target* is an optional reference array (e.g. energies).  Return
 ``None`` to signal that the score could not be computed.
+
+The coverage metrics of a selection are in :mod:`tastet.metrics.coverage`.
 """
 
 from __future__ import annotations
@@ -20,7 +22,7 @@ __all__ = ["Scorer"]
 
 @runtime_checkable
 class Scorer(Protocol):
-    """Minimal interface every metric must satisfy."""
+    """Minimal interface every scorer must satisfy."""
 
     name: str
 

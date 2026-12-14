@@ -12,7 +12,9 @@ molecular and materials datasets. At its core it does three things:
 
 Two secondary tools support this workflow: kernel-PCA **visualization** of the
 kernel space, and unsupervised/supervised **hyperparameter grid searches** that
-tune the SOAP and kernel representation.
+tune the SOAP and kernel representation. **Coverage metrics** (the fill,
+separation and energy fill distances) measure how well a selection covers the
+candidate ensemble and how redundant it is.
 
 TASTET is built on `ASE <https://wiki.fysik.dtu.dk/ase/>`_ (structures and
 databases) and `DScribe <https://singroup.github.io/dscribe/>`_ (SOAP
@@ -23,5 +25,6 @@ descriptors).
    :caption: Contents
 
    getting-started
+   tutorials/index
    api/index
    use-cases/index

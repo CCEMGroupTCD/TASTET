@@ -13,7 +13,9 @@ molecular and materials datasets. At its core it does three things:
 
 Two secondary tools support this workflow: kernel-PCA **visualization** of the
 kernel space, and unsupervised/supervised **hyperparameter grid searches** that
-tune the SOAP and kernel representation.
+tune the SOAP and kernel representation. **Coverage metrics** (the fill,
+separation and energy fill distances) measure how well a selection covers the
+candidate ensemble and how redundant it is.
 
 TASTET is built on [ASE](https://wiki.fysik.dtu.dk/ase/) (structures and
 databases) and [DScribe](https://singroup.github.io/dscribe/) (SOAP
@@ -21,8 +23,8 @@ descriptors).
 
 ## Documentation
 
-Full documentation (getting started, API reference, and use-case walkthroughs)
-is hosted at [tastet.readthedocs.io](https://tastet.readthedocs.io).
+Full documentation (getting started, tutorials, API reference, and use-case
+walkthroughs) is hosted at [tastet.readthedocs.io](https://tastet.readthedocs.io).
 
 ## Installation
 
@@ -40,7 +42,8 @@ import pandas as pd
 from ase.io import read
 from tastet.soap_utils import compute_soap
 from tastet.kernel import compute_kernel
-from tastet.selection import select_structures
+from tastet.metrics.coverage import coverage_curve
+from tastet.selection import kernel_to_distance, select_structures
 
 structures = read("structures.traj", index=":")
 
@@ -52,6 +55,10 @@ K = compute_kernel(soap_list, method="rematch", metric="linear", alpha=0.5)
 meta = pd.DataFrame({"configuration_id": range(1, len(structures) + 1)})
 selected, pool, selected_indices = select_structures(K, meta, k=10, method="fps")
 print(selected_indices)
+
+# Measure how well the selection covers the structures, one pick at a time
+curve = coverage_curve(kernel_to_distance(K), selected_indices, idx_pool=pool)
+print(curve.to_dataframe())
 ```
 
 ## Use cases
@@ -78,7 +85,7 @@ tastet/
 ├── selection.py     # diverse structure selection (FPS / k-medoids)
 ├── pipeline.py      # shared soap/kernel/kpca/grid_search/select steps
 ├── cka.py           # centered kernel alignment scoring
-├── metrics/         # scorer protocol + CKA scorer
+├── metrics/         # CKA scorer + coverage metrics of a selection
 ├── sweep/           # SOAP × kernel grid search (single- and multi-channel)
 └── plotting/        # kPCA scatter, heatmaps, distance plots, styling
 ```

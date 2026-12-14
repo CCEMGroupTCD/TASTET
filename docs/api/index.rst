@@ -5,7 +5,8 @@ TASTET does three things: it **parses** input structures into an ASE database,
 **represents** them in a similarity kernel space encoded by SOAP descriptors,
 and **selects** a space-filling subset of structures in that space. Two
 secondary tools support this workflow — kernel-PCA visualization and
-hyperparameter grid search.
+hyperparameter grid search. Coverage metrics measure how well a selection
+covers the candidate ensemble.
 
 Parsing structures into databases
 ---------------------------------
@@ -31,6 +32,7 @@ Selecting structures
    :maxdepth: 1
 
    selection
+   coverage
 
 Visualizing kernel space with kernel PCA
 ----------------------------------------
